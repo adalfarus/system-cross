@@ -62,4 +62,4 @@ Documentation = "https://github.com/adalfarus/system-cross/wiki"
 #addopts = "your pytest options"
 
 [project.scripts]
-lockert = "system-cross._cli:_cli"
+lockert = "system_cross._cli:_cli"
