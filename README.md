@@ -7,7 +7,7 @@
 # system-cross
 
 <p float="center">
-  <img src="https://github.com/adalfarus/system-cross/blob/main/media/image.png" width="90%" />
+  <img src="https://github.com/adalfarus/system-cross/blob/main/media/text.png" width="90%" />
 </p>
 
 system-cross is a cross system utilities libary. It works across all major operating systems and has lots of features.
