@@ -1,7 +1,5 @@
-"""
-This module provides a collection of timing utilities, including timers with different resolution levels,
-time formatting and conversion utilities, and performance measurement tools for function execution time analysis.
-"""
+"""TBA"""
+
 from mmap import ALLOCATIONGRANULARITY as _ALLOCATIONGRANULARITY
 from threading import enumerate as _threading_enumerate
 from multiprocessing import current_process as _multiprocessing_process
@@ -25,12 +23,8 @@ try:
 except ValueError:  # Raises on linux
     MAX_PATH = os.pathconf("/", "PC_PATH_MAX")
 
-from ..package import (
-    optional_import as _optional_import,
-    enforce_hard_deps as _enforce_hard_deps,
-)
-from ..data import SingletonMeta as _SingletonMeta
-from ..data.bintools import (
+from ._direct import SingletonMeta as _SingletonMeta
+from .bintools import (
     bits_to_human_readable as _bits_to_human_readable,
     bytes_to_human_readable_binary_iec as _bytes_to_human_readable_binary_iec,
 )
@@ -44,25 +38,33 @@ if _ty.TYPE_CHECKING:
     import _typeshed as _tsh
 import types as _ts
 
-_winreg = _optional_import("winreg")
-_win32clipboard = _optional_import("win32clipboard")
-_Toast = _optional_import("windows_toasts.Toast")
-_WindowsToaster = _optional_import("windows_toasts.WindowsToaster")
-_InteractableWindowsToaster = _optional_import(
+# TODO: Improve optional_import
+def optional_import(name: str) -> _ty.Any | None:
+    try:
+        module = __import__(name)
+    except ImportError: return None
+    return module
+
+_winreg = optional_import("winreg")
+_win32clipboard = optional_import("win32clipboard")
+_Toast = optional_import("windows_toasts.Toast")
+_WindowsToaster = optional_import("windows_toasts.WindowsToaster")
+_InteractableWindowsToaster = optional_import(
     "windows_toasts.InteractableWindowsToaster"
 )
-_ToastInputTextBox = _optional_import("windows_toasts.ToastInputTextBox")
-_ToastActivatedEventArgs = _optional_import("windows_toasts.ToastActivatedEventArgs")
-_ToastButton = _optional_import("windows_toasts.ToastButton")
-_ToastInputSelectionBox = _optional_import("windows_toasts.ToastInputSelectionBox")
-_ToastSelection = _optional_import("windows_toasts.ToastSelection")
-_msvcrt = _optional_import("msvcrt")
-_fcntl = _optional_import("fcntl")
-_pywintypes = _optional_import("pywintypes")
-_win32file = _optional_import("win32file")
-_win32con = _optional_import("win32con")
-_winerror = _optional_import("winerror")
-_psutil = _optional_import("psutil")
+_ToastInputTextBox = optional_import("windows_toasts.ToastInputTextBox")
+_ToastActivatedEventArgs = optional_import("windows_toasts.ToastActivatedEventArgs")
+_ToastButton = optional_import("windows_toasts.ToastButton")
+_ToastInputSelectionBox = optional_import("windows_toasts.ToastInputSelectionBox")
+_ToastSelection = optional_import("windows_toasts.ToastSelection")
+_msvcrt = optional_import("msvcrt")
+_fcntl = optional_import("fcntl")
+_pywintypes = optional_import("pywintypes")
+_win32file = optional_import("win32file")
+_win32con = optional_import("win32con")
+_winerror = optional_import("winerror")
+_psutil = optional_import("psutil")
+
 
 __deps__: list[str] = [
     "speedtest-cli>=2.1.3",
@@ -71,8 +73,6 @@ __deps__: list[str] = [
     "psutil>=6.0.0",
     "pywin32>=306",
 ]
-__hard_deps__: list[str] = []
-_enforce_hard_deps(__hard_deps__, __name__)
 
 _overlapped = None
 if _win32file is not None:
